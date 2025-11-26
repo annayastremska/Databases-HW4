@@ -219,7 +219,6 @@ ORDER BY avg_price_usd DESC;
 -- shows which genres are generally more expansive. top 1: Animation & Modeling
 
 -- insight 4: most common categories
--- ============================================
 SELECT
     category.description AS category_tag,
     COUNT(DISTINCT gc.app_id) AS game_count,
@@ -245,4 +244,5 @@ COPY (
         AND REGEXP_EXTRACT(release_date, '(\d{4})') IS NOT NULL
     GROUP BY release_year
     ORDER BY release_year DESC
+
 ) TO 'C:\Users\Lenovo\Desktop\sql\release_years_distribution.csv' (HEADER, DELIMITER ',');
